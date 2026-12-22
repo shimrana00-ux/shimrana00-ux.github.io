@@ -47,7 +47,22 @@ a{color:#7dd3fc}
 body>*{animation:floatIn .7s ease both}
 @media(max-width:640px){canvas{max-width:96vw!important;height:auto!important}}
 </style>
-<script>addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')})</script>
+<script>(function(){let q=false,x=0,y=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(q)return;q=true;requestAnimationFrame(()=>{q=false;document.documentElement.style.setProperty('--mx',x+'px');document.documentElement.style.setProperty('--my',y+'px')})},{passive:true})})()</script>
+<meta name="theme-color" content="#0b1026">
+<style id="wave3-a11y">
+:root{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #7dd3fc!important;outline-offset:3px!important;border-radius:6px}
+button,input,select,textarea,a.btn,.chip{min-height:44px}
+input,select,textarea{font-size:max(16px,1em)}
+canvas,img,svg,video{max-width:100%}
+img{height:auto}
+::selection{background:#2563eb;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}body::before{display:none!important}}
+@media (forced-colors:active){button,.btn,.chip{forced-color-adjust:auto;border:1px solid ButtonText}}
+@media (max-width:640px){button,input,select,textarea{max-width:100%}h1{overflow-wrap:break-word}}
+</style>
 </head>
 <body>
 <header>
@@ -62,7 +77,7 @@ body>*{animation:floatIn .7s ease both}
 <p class="lede" style="font-size:14px;margin-top:14px">56 repositories in total: 55 project repositories below, including the 2048 collection catalog, plus this site. Games 15 &middot; Graphics &amp; Physics 10 &middot; Productivity 10 &middot; Business 8 &middot; Developer Tools 9 &middot; Finance 3. Every project below is live in the browser.</p>
 </header>
 <div class="controls">
-<input type="search" id="q" placeholder="Search projects..." aria-label="Search projects">
+<input type="search" id="q" placeholder="Search projects...  ( / )" aria-label="Search projects" autocomplete="off" enterkeyhint="search"><button class="chip" id="clearQ" type="button" hidden>Clear</button><label class="meta" for="sortSel">Sort</label><select id="sortSel" aria-label="Sort projects" style="background:#141926;border:1px solid #28324a;color:#eceff6;border-radius:10px;padding:10px"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="cat">Category</option></select><span class="meta" id="resultCount" role="status" aria-live="polite"></span>
 <button class="chip on" data-filter="All">All</button><button class="chip" data-filter="Games">Games 15</button><button class="chip" data-filter="Graphics &amp; Physics">Graphics &amp; Physics 10</button><button class="chip" data-filter="Productivity">Productivity 10</button><button class="chip" data-filter="Business">Business 8</button><button class="chip" data-filter="Developer Tools">Developer Tools 9</button><button class="chip" data-filter="Finance">Finance 3</button>
 <button class="chip" data-filter="Live">Live only</button>
 </div>
@@ -344,17 +359,38 @@ body>*{animation:floatIn .7s ease both}
 <div class="meta">Finance &middot; wealth-playbook-toolkit</div>
 <div class="actions"><a class="btn live" href="https://shimrana00-ux.github.io/wealth-playbook-toolkit/">Open live app</a><a class="btn ghost" href="https://github.com/shimrana00-ux/wealth-playbook-toolkit">Code</a></div></article>
 </div>
-<p class="empty" id="empty">No projects match that search.</p>
+<p class="empty" id="empty">No projects match that search. <button class="chip" id="resetFilters" type="button">Reset filters</button></p>
 </main>
 <footer>Built by Shimran Alam. Source for every project is on <a href="https://github.com/shimrana00-ux">GitHub</a>. MIT License.</footer>
 <script>
-var q=document.getElementById('q'),chips=[].slice.call(document.querySelectorAll('.chip')),cards=[].slice.call(document.querySelectorAll('.card')),active='All';
-function apply(){var term=q.value.trim().toLowerCase(),shown=0;
+var q=document.getElementById('q'),chips=[].slice.call(document.querySelectorAll('.chip[data-filter]')),cards=[].slice.call(document.querySelectorAll('.card')),active='All',sortSel=document.getElementById('sortSel'),grid=cards[0].parentNode,original=cards.slice();
+function syncHash(){var p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(active!=='All')p.set('cat',active);history.replaceState(null,'',p.toString()?'#'+p.toString():' ');}
+function apply(){var terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),shown=0;
 cards.forEach(function(c){var okCat=active==='All'||c.dataset.cat===active||(active==='Live'&&c.querySelector('.badge.live'));
-var okTerm=!term||c.dataset.search.indexOf(term)>-1;var show=okCat&&okTerm;c.style.display=show?'':'none';if(show)shown++;});
-document.getElementById('empty').style.display=shown?'none':'block';}
+var hay=c.dataset.search;var okTerm=terms.every(function(t){return hay.indexOf(t)>-1});var show=okCat&&okTerm;c.style.display=show?'':'none';if(show)shown++;});
+document.getElementById('empty').style.display=shown?'none':'block';
+document.getElementById('resultCount').textContent=shown+' of '+cards.length+' projects';
+document.getElementById('clearQ').hidden=!q.value;
+chips.forEach(function(ch){var on=ch.dataset.filter===active;ch.classList.toggle('on',on);ch.setAttribute('aria-pressed',on?'true':'false');});syncHash();}
+function sortCards(){var v=sortSel.value,list=original.slice();
+if(v==='az')list.sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent)});
+if(v==='cat')list.sort(function(a,b){return a.dataset.cat.localeCompare(b.dataset.cat)||a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent)});
+list.forEach(function(c){grid.appendChild(c)});}
 q.addEventListener('input',apply);
-chips.forEach(function(ch){ch.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on')});ch.classList.add('on');active=ch.dataset.filter;apply();});});
+chips.forEach(function(ch){ch.addEventListener('click',function(){active=ch.dataset.filter;apply();});});
+sortSel.addEventListener('change',sortCards);
+document.getElementById('clearQ').addEventListener('click',function(){q.value='';apply();q.focus();});
+document.getElementById('resetFilters').addEventListener('click',function(){q.value='';active='All';apply();q.focus();});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus();}
+if(e.key==='Escape'&&document.activeElement===q){q.value='';apply();}});
+(function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get('q'))q.value=p.get('q');if(p.get('cat'))active=p.get('cat');apply();})();
 </script>
+<script id="wave3-a11y-js">(function(){
+document.querySelectorAll('canvas').forEach(function(c,i){if(!c.getAttribute('aria-label')){c.setAttribute('role','img');c.setAttribute('aria-label',(document.title||'Interactive canvas')+' visual display');}});
+document.querySelectorAll('button').forEach(function(b){if(!b.textContent.trim()&&b.dataset.name){b.setAttribute('aria-label',b.dataset.name);}});
+document.querySelectorAll('input,select,textarea').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.id)return;if(!el.getAttribute('aria-label')&&!document.querySelector('label[for="'+el.id+'"]'))el.setAttribute('aria-label',el.placeholder||el.id.replace(/[-_]/g,' '));});
+document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer';});
+document.querySelectorAll('img').forEach(function(im){im.loading='lazy';im.decoding='async';if(!im.hasAttribute('alt'))im.alt='';});
+})();</script>
 </body>
 </html>
