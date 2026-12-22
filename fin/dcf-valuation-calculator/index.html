@@ -9,16 +9,16 @@ input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid
 .out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
 .out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
 footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
+.desk{margin-top:18px;padding:18px;border:1px solid rgba(142,240,179,.25);border-radius:18px;background:rgba(255,255,255,.04)}.desk h2{font-size:20px;margin:0 0 8px}.desk p{font-size:15px}</style></head><body><main>
 <span class="badge">Valuation · Eleanor Ridge free tool</span><h1>DCF Valuation Calculator</h1><p>Discount future free cash flow.</p>
 <section class="card"><div class="grid"><div><label for="a">FCF $M</label><input id="a" type="number" step="any" value="1000"></div><div><label for="b">Growth %</label><input id="b" type="number" step="any" value="8"></div><div><label for="c">Discount %</label><input id="c" type="number" step="any" value="10"></div><div><label for="d">Years</label><input id="d" type="number" step="any" value="10"></div></div>
 <div class="out"><span>$M rough value</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> Small discount changes swing value hugely.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 4 desk note — 16 New-Position Initiation & Breadth</h2><p>Value = PV of FCF over the horizon + PV of terminal value (2.5% terminal growth). Desk check: a DCF below price means little unless independent managers are initiating (breadth expanding); initiation + margin of safety is the combo. Failure mode: terminal value dominating (>80% of value) — sensitivity-test discount +/-1%. v2: Monte Carlo DCF distribution + breadth badge.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
-let v; try{v=(a*Math.pow(1+b/100,d)/Math.pow(1+c/100,d)*8);}catch(e){v=NaN}
+let v; try{const g=b/100,r=c/100,tg=0.025;v=0;for(let t=1;t<=d;t++)v+=a*Math.pow(1+g,t)/Math.pow(1+r,t);if(r>tg)v+=a*Math.pow(1+g,d)*(1+tg)/(r-tg)/Math.pow(1+r,d);}catch(e){v=NaN}
 document.getElementById('result').textContent=isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:2}):'—';}
 ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
 </script></body></html>

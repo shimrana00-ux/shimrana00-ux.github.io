@@ -9,12 +9,12 @@ input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid
 .out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
 .out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
 footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
+.desk{margin-top:18px;padding:18px;border:1px solid rgba(142,240,179,.25);border-radius:18px;background:rgba(255,255,255,.04)}.desk h2{font-size:20px;margin:0 0 8px}.desk p{font-size:15px}</style></head><body><main>
 <span class="badge">Valuation · Eleanor Ridge free tool</span><h1>P/E Ratio Analyzer</h1><p>Price versus earnings and growth.</p>
 <section class="card"><div class="grid"><div><label for="a">Price $</label><input id="a" type="number" step="any" value="150"></div><div><label for="b">EPS $</label><input id="b" type="number" step="any" value="6"></div><div><label for="c">Growth %</label><input id="c" type="number" step="any" value="12"></div><div><label for="d">Sector P/E</label><input id="d" type="number" step="any" value="22"></div></div>
 <div class="out"><span>P/E x</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> PEG under 1 can signal value if growth is real.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 4 desk note — 17 Whale Exit Early-Warning</h2><p>P/E = price / EPS; earnings yield = 1/(P/E). Desk check: a low P/E with synchronized whale exits and trimming is a thesis break, not a bargain — check who is leaving before averaging down. Failure mode: peak-cycle EPS making a cyclical look cheap. v2: exit-score overlay by ticker.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);

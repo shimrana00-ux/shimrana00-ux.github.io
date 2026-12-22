@@ -9,12 +9,12 @@ input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid
 .out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
 .out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
 footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
+.desk{margin-top:18px;padding:18px;border:1px solid rgba(142,240,179,.25);border-radius:18px;background:rgba(255,255,255,.04)}.desk h2{font-size:20px;margin:0 0 8px}.desk p{font-size:15px}</style></head><body><main>
 <span class="badge">Valuation · Eleanor Ridge free tool</span><h1>PEG Ratio Calculator</h1><p>P/E adjusted for growth.</p>
 <section class="card"><div class="grid"><div><label for="a">P/E</label><input id="a" type="number" step="any" value="25"></div><div><label for="b">Growth %</label><input id="b" type="number" step="any" value="15"></div><div><label for="c">ROE %</label><input id="c" type="number" step="any" value="20"></div><div><label for="d">Debt/Equity</label><input id="d" type="number" step="any" value="0.5"></div></div>
 <div class="out"><span>PEG</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> Growth quality matters more than growth alone.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 4 desk note — 18 QARP Composite Ranker</h2><p>PEG = (P/E) / EPS growth %. Desk check: PEG <1 only counts inside a quality composite — ROIC stability, owner-earnings yield, low accruals/SBC — otherwise cheap growth is often accounting growth. Failure mode: one-year growth spike annualised forever. v2: QARP rank with hard vetoes.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
