@@ -9,12 +9,12 @@ input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid
 .out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
 .out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
 footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
+.desk{margin-top:18px;padding:18px;border:1px solid rgba(142,240,179,.25);border-radius:18px;background:rgba(255,255,255,.04)}.desk h2{font-size:20px;margin:0 0 8px}.desk p{font-size:15px}</style></head><body><main>
 <span class="badge">13F · Eleanor Ridge free tool</span><h1>13F Signal Scorer</h1><p>Change plus concentration plus overlap.</p>
 <section class="card"><div class="grid"><div><label for="a">New position %</label><input id="a" type="number" step="any" value="10"></div><div><label for="b">Share change %</label><input id="b" type="number" step="any" value="100"></div><div><label for="c">Managers adding</label><input id="c" type="number" step="any" value="3"></div><div><label for="d">Lag days</label><input id="d" type="number" step="any" value="82"></div></div>
 <div class="out"><span>signal score</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> Overlap across unlike managers is signal.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 11 desk note — 52 Margin & Leverage Safety Engine</h2><p>Core model: Kalman gain K=P/(P+R), state update x+=K(y-x). Desk check: validate walk-forward, model costs/lag, report base rates. Failure mode: overfit/crowding — shrink size, demand out-of-sample proof. v2: live data + alerts. Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
