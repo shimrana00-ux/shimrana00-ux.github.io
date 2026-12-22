@@ -14,7 +14,7 @@ footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
 <section class="card"><div class="grid"><div><label for="a">Payout %</label><input id="a" type="number" step="any" value="60"></div><div><label for="b">FCF cover</label><input id="b" type="number" step="any" value="1.8"></div><div><label for="c">Streak yrs</label><input id="c" type="number" step="any" value="25"></div><div><label for="d">Debt/EBITDA</label><input id="d" type="number" step="any" value="3"></div></div>
 <div class="out"><span>safety score</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> Check safety before chasing yield.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 3 desk note — 14 Short-Interest Squeeze Risk</h2><p>Safety score blends payout, coverage, growth, leverage. Desk check: high short interest + days-to-cover + borrow stress flags battleground names where dividend safety can gap. Base rate: most high-SI names do not squeeze. v2: FINRA SI/FTD badge.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);

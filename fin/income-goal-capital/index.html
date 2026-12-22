@@ -14,7 +14,7 @@ footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
 <section class="card"><div class="grid"><div><label for="a">Annual expenses $</label><input id="a" type="number" step="any" value="39540"></div><div><label for="b">Yield %</label><input id="b" type="number" step="any" value="5.6"></div><div><label for="c">Tax %</label><input id="c" type="number" step="any" value="15"></div><div><label for="d">Inflation %</label><input id="d" type="number" step="any" value="2.5"></div></div>
 <div class="out"><span>$ capital needed</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> At 5.6% the goal is ~$706k before tax.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 3 desk note — 11 Form 4 Insider Clusters</h2><p>Capital goal = income / (yield x (1-tax)). Desk check: before trusting a high yield, look for insider cluster buying (code P, 3+ insiders/30d) as a quality cross-check; yield without insider conviction is often a value trap. Failure mode: chasing yield into a cut. v2: live Form 4 cluster badge.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);

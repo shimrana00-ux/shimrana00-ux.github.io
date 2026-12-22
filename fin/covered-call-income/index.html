@@ -14,7 +14,7 @@ footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
 <section class="card"><div class="grid"><div><label for="a">Shares</label><input id="a" type="number" step="any" value="1000"></div><div><label for="b">Premium/share $</label><input id="b" type="number" step="any" value="0.80"></div><div><label for="c">Months</label><input id="c" type="number" step="any" value="12"></div><div><label for="d">Strike gain %</label><input id="d" type="number" step="any" value="2"></div></div>
 <div class="out"><span>$ premium/yr</span><b id="result">—</b></div>
 <div class="insight"><strong>Desk note:</strong> Premium is rent; upside is capped.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
+<section class="desk"><h2>Batch 3 desk note — 15 Cross-Fund Capital Flow Momentum</h2><p>Premium is rent; upside capped. Desk check: flow-induced buying (manager inflows x position weight / dollar ADV) can run a name through your strike. Failure mode: capping upside into forced flow. v2: flow-pressure gauge before writing calls.</p><p>Education only, not financial advice. Eleanor Ridge · Shimran Alam.</p></section><footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
 </main><script>
 const ids=['a','b','c','d'];
 function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
